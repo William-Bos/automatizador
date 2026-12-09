@@ -1,0 +1,26 @@
+body { margin: 0; font-family: Verdana, Tahoma, sans-serif; font-size: 12px; background: #d4d0c8; color: #000; }
+.janela { width: 900px; margin: 18px auto; background: #ece9d8; border: 2px solid #0a246a; box-shadow: 2px 2px 0 #808080; }
+.titulo { background: linear-gradient(90deg, #0a246a, #3a6ea5); color: #fff; font-weight: bold; padding: 5px 8px; display: flex; justify-content: space-between; }
+.titulo span.versao { font-weight: normal; font-size: 11px; }
+.menu { background: #f1efe2; border-bottom: 1px solid #aca899; padding: 4px 8px; }
+.menu a { color: #000; text-decoration: none; margin-right: 14px; }
+.menu a:hover { text-decoration: underline; }
+.conteudo { padding: 14px 16px; min-height: 340px; }
+fieldset { border: 1px solid #aca899; padding: 10px 14px; margin-bottom: 12px; }
+legend { font-weight: bold; color: #0a246a; }
+table.form td { padding: 4px 6px; }
+table.form td.rot { text-align: right; width: 160px; }
+label { font-weight: bold; }
+input[type=text], input[type=password], select { font-family: Verdana, sans-serif; font-size: 12px; border: 1px solid #7f9db9; padding: 2px 3px; width: 280px; }
+select { width: 80px; }
+button, .botao { font-family: Verdana, sans-serif; font-size: 12px; padding: 3px 14px; background: #ece9d8; border: 1px solid #003c74; border-radius: 3px; cursor: pointer; color: #000; text-decoration: none; }
+.alerta-erro { background: #ffe1e1; border: 1px solid #c00; color: #900; padding: 6px 10px; margin-bottom: 10px; }
+.alerta-sucesso { background: #e1ffe1; border: 1px solid #090; color: #060; padding: 6px 10px; margin-bottom: 10px; }
+table.lista { border-collapse: collapse; width: 100%; background: #fff; }
+table.lista th { background: #3a6ea5; color: #fff; text-align: left; padding: 3px 5px; border: 1px solid #0a246a; }
+table.lista td { padding: 3px 5px; border: 1px solid #c0c0c0; }
+table.lista tr:nth-child(even) td { background: #f5f5f5; }
+.status { background: #f1efe2; border-top: 1px solid #aca899; padding: 3px 8px; font-size: 11px; color: #444; display: flex; justify-content: space-between; }
+.icones { display: flex; gap: 30px; margin-top: 20px; }
+.icones a { display: block; width: 120px; text-align: center; color: #000; text-decoration: none; }
+.icones a div { font-size: 34px; }

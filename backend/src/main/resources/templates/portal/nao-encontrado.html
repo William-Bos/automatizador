@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Pedido não encontrado · Portal do Cliente Horizonte</title><link rel="stylesheet" href="/sistemas/css/horizonte.css"></head>
+<body>
+<div th:replace="~{portal/cabecalho :: topo('pedidos')}"></div>
+<main>
+  <div class="aviso erro" id="aviso-erro" th:text="|Pedido ${numero} não encontrado.|"></div>
+  <p><a href="/sistemas/horizonte/pedidos">‹ Voltar aos pedidos</a></p>
+</main>
+</body>
+</html>

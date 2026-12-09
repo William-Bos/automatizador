@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>SIG Prisma - Cadastro de clientes</title><link rel="stylesheet" href="/sistemas/css/gestao.css"></head>
+<body>
+<div class="janela">
+  <div th:replace="~{gestao/cabecalho :: topo('Cadastro de clientes')}"></div>
+  <div class="conteudo">
+    <div class="alerta-erro" th:if="${erro}" th:text="${erro}"></div>
+    <div class="alerta-sucesso" th:if="${codigo}">Cliente <b th:text="${nomeSalvo}"></b> cadastrado com o código <b id="codigo" th:text="${codigo}"></b>.</div>
+    <form method="post" action="/sistemas/gestao/clientes/novo">
+      <fieldset><legend>Dados do cliente</legend>
+        <table class="form">
+          <tr><td class="rot"><label for="nome">Nome / Razão social:</label></td><td><input type="text" id="nome" name="nome" th:value="${form['nome']}"></td></tr>
+          <tr><td class="rot"><label for="documento">CPF/CNPJ:</label></td><td><input type="text" id="documento" name="documento" th:value="${form['documento']}" style="width:160px"></td></tr>
+          <tr><td class="rot"><label for="email">E-mail:</label></td><td><input type="text" id="email" name="email" th:value="${form['email']}"></td></tr>
+          <tr><td class="rot"><label for="telefone">Telefone:</label></td><td><input type="text" id="telefone" name="telefone" th:value="${form['telefone']}" style="width:160px"></td></tr>
+        </table>
+      </fieldset>
+      <fieldset><legend>Endereço</legend>
+        <table class="form">
+          <tr><td class="rot"><label for="cidade">Cidade:</label></td><td><input type="text" id="cidade" name="cidade" th:value="${form['cidade']}"></td></tr>
+          <tr><td class="rot"><label for="uf">UF:</label></td><td>
+            <select id="uf" name="uf"><option value="">--</option><option th:each="u : ${ufs}" th:value="${u}" th:text="${u}" th:selected="${u == form['uf']}"></option></select>
+          </td></tr>
+        </table>
+      </fieldset>
+      <div style="text-align:right"><button type="submit">Salvar</button> <a class="botao" href="/sistemas/gestao/menu">Cancelar</a></div>
+    </form>
+  </div>
+  <div th:replace="~{gestao/cabecalho :: rodape}"></div>
+</div>
+</body>
+</html>
