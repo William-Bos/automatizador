@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL_TESTE:jdbc:postgresql://localhost:5432/automatizador_teste}
+server:
+  port: 18089
+automatizador:
+  endereco-interno: http://localhost:18089
+  tarefas-automaticas: false
+  gestao-instabilidade: 0
+logging:
+  level:
+    root: WARN

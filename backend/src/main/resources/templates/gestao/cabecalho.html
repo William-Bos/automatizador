@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="topo(tela)">
+  <div class="titulo"><span th:text="|SIG Prisma - ${tela}|"></span><span class="versao">v3.2.7</span></div>
+  <div class="menu">
+    <a href="/sistemas/gestao/menu">Início</a>
+    <a href="/sistemas/gestao/clientes">Clientes</a>
+    <a href="/sistemas/gestao/clientes/novo">Novo cliente</a>
+    <a href="#">Faturamento</a>
+    <a href="#">Estoque</a>
+    <a href="#">Relatórios</a>
+    <a href="/sistemas/gestao/sair">Sair</a>
+  </div>
+</div>
+<div th:fragment="rodape">
+  <div class="status"><span th:text="|Usuário: ${usuario}|"></span><span>Empresa: 01 - Mercado Aurora</span><span>Servidor: SRV-ERP01</span></div>
+</div>
+</body>
+</html>

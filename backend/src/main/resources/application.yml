@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: automatizador
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/automatizador}
+    username: ${DATABASE_USER:automatizador}
+    password: ${DATABASE_PASSWORD:automatizador}
+    hikari:
+      maximum-pool-size: ${DATABASE_POOL:6}
+      connection-init-sql: SET search_path TO ${DATABASE_SCHEMA:public}, public
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: ${DATABASE_SCHEMA:public}
+        jdbc.time_zone: UTC
+  flyway:
+    schemas: ${DATABASE_SCHEMA:public}
+    default-schema: ${DATABASE_SCHEMA:public}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+  jackson:
+    time-zone: America/Sao_Paulo
+    default-property-inclusion: non_null
+  thymeleaf:
+    cache: true
+  task:
+    scheduling:
+      pool:
+        size: 3
+  web:
+    locale: pt_BR
+    locale-resolver: fixed
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+automatizador:
+  # Endereço em que o próprio backend é acessado pelo navegador do robô (sistemas do portal e de gestão)
+  endereco-interno: ${ENDERECO_INTERNO:http://localhost:${server.port}}
+  fuso: America/Sao_Paulo
+  trabalhadores: ${TRABALHADORES:1}
+  fila-intervalo-ms: ${FILA_INTERVALO_MS:1500}
+  navegador-visivel: false
+  # Chance (0 a 1) de o sistema de gestão ficar "fora do ar" numa gravação, para mostrar novas tentativas
+  gestao-instabilidade: ${GESTAO_INSTABILIDADE:0.06}
+  origens-permitidas: ${ORIGENS_PERMITIDAS:http://localhost:5173}
+  manter-execucoes-dias: 15
