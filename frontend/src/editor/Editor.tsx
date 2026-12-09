@@ -238,7 +238,7 @@ function Tela({ robo, blocos }: { robo: Robo; blocos: DefinicaoBloco[] }) {
                 <Selo status={situacaoExec.status} />
                 <div className="min-w-0 flex-1 text-sm">
                   {situacaoExec.status === 'RODANDO' || situacaoExec.status === 'NA_FILA' ? (
-                    <span className="block truncate text-slate-600">{passoAtual ? `${passoAtual.rotulo}: ${passoAtual.detalhe ?? '…'}` : 'Abrindo o navegador…'}</span>
+                    <span className="block truncate text-slate-600">{!passoAtual ? 'Abrindo o navegador…' : passoAtual.status === 'RODANDO' ? `${passoAtual.rotulo}…` : `${passoAtual.rotulo}: ${passoAtual.detalhe ?? ''}`}</span>
                   ) : (
                     <span className="text-slate-600">{situacaoExec.erro ?? 'Tudo certo'} · {duracaoEntre(situacaoExec.iniciadaEm, situacaoExec.finalizadaEm)}</span>
                   )}

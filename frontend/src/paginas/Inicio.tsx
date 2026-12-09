@@ -59,7 +59,8 @@ export function Inicio() {
   const horas = data.minutosEconomizados30d >= 60
     ? `${Math.floor(data.minutosEconomizados30d / 60)}h${String(data.minutosEconomizados30d % 60).padStart(2, '0')}`
     : `${data.minutosEconomizados30d} min`
-  const atencao = data.ultimas.filter((e) => e.status === 'FALHA' || e.status === 'PARCIAL')
+  const reprocessadas = new Set(data.ultimas.map((e) => e.execucaoOrigemId))
+  const atencao = data.ultimas.filter((e) => (e.status === 'FALHA' || e.status === 'PARCIAL') && !reprocessadas.has(e.id))
 
   return (
     <div className="mx-auto max-w-6xl p-8">

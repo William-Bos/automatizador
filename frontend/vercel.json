@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/:caminho*", "destination": "https://automatizador-api.onrender.com/api/:caminho*" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}
