@@ -70,25 +70,61 @@ React (React Flow) ──/api──► Spring Boot ──► PostgreSQL
 - **Agenda**: o bloco de início vira expressão cron; o agendador põe na fila quando chega a hora.
 - Execução que ficou "rodando" porque o servidor reiniciou é marcada como falha na subida, pronta para reprocessar.
 
-## Rodando localmente
+## Rodando no seu computador
 
-Com Docker:
+### Jeito fácil (Docker)
 
-```bash
-docker compose up --build
-# painel: http://localhost:5173
+Precisa só do [Docker Desktop](https://www.docker.com/products/docker-desktop/) aberto.
+
+- **Windows**: dê dois cliques em `iniciar.bat` (para parar, `parar.bat`).
+- **Linux/Mac**: `./iniciar.sh` (para parar, `./parar.sh`).
+
+Ou direto: `docker compose up --build`. Na primeira vez demora alguns minutos (baixa as imagens e compila).
+Depois abra **http://localhost:5173**. Os dados ficam guardados entre uma execução e outra.
+
+O que sobe:
+
+| Serviço | Endereço |
+|---|---|
+| Painel | http://localhost:5173 |
+| Backend (API e sistemas de exemplo) | http://localhost:8080 |
+| PostgreSQL | localhost:5433 (usuário e senha `automatizador`) |
+
+Para começar do zero (apagar robôs e histórico): `docker compose down -v`.
+
+### Sem Docker (para desenvolver)
+
+Precisa de Java 21, Maven, Node 22 e PostgreSQL 16 rodando na porta 5432.
+
+```sql
+-- no psql, como administrador
+CREATE USER automatizador WITH PASSWORD 'automatizador';
+CREATE DATABASE automatizador OWNER automatizador;
+CREATE DATABASE automatizador_teste OWNER automatizador;  -- só para os testes
 ```
 
-Sem Docker (Java 21, Node 22 e PostgreSQL 16):
-
 ```bash
-createdb automatizador   # usuário/senha padrão: automatizador/automatizador
-cd backend && mvn spring-boot:run
+cd backend && mvn spring-boot:run     # na primeira vez o Playwright baixa o Chromium sozinho
 cd frontend && npm install && npm run dev
 ```
 
-Os sistemas de exemplo ficam em `http://localhost:8080/sistemas/horizonte` (compras@mercadoaurora.com.br /
-horizonte2026) e `http://localhost:8080/sistemas/gestao` (robo / prisma@2026).
+Abra http://localhost:5173 (o Vite repassa `/api` para o backend na porta 8080).
+
+### Sistemas de exemplo
+
+Os robôs trabalham em dois sistemas fictícios que sobem junto com o backend. Dá para abrir e mexer neles:
+
+- Portal do fornecedor: http://localhost:8080/sistemas/horizonte (compras@mercadoaurora.com.br / horizonte2026)
+- Sistema de gestão antigo: http://localhost:8080/sistemas/gestao (robo / prisma@2026)
+
+### Testando o webhook
+
+Copie o endereço do robô em **Agenda e gatilhos** e chame, por exemplo:
+
+```bash
+curl -X POST http://localhost:5173/api/webhook/SEU_TOKEN -H "Content-Type: application/json" \
+  -d '{"nome":"Loja Nova Era Ltda","documento":"11.444.777/0001-61","email":"compras@novaera.com.br","telefone":"(11) 4000-1000","cidade":"Osasco","uf":"SP"}'
+```
 
 ## Testes
 
@@ -105,4 +141,3 @@ paginação, se/senão e webhook.
 Java 21, Spring Boot 3.5, Spring Data JPA, Flyway, Playwright for Java, Apache POI, PostgreSQL 16,
 React 19, TypeScript, React Flow, TanStack Query, Tailwind CSS 4, Docker, GitHub Actions.
 
-Hospedagem sugerida em [docs/deploy.md](docs/deploy.md).
