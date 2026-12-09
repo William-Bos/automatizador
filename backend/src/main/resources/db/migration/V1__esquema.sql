@@ -32,7 +32,7 @@ CREATE TABLE execucao (
     robo_id            BIGINT       NOT NULL REFERENCES robo (id) ON DELETE CASCADE,
     status             VARCHAR(20)  NOT NULL,
     origem             VARCHAR(20)  NOT NULL,
-    entrada            JSONB        NOT NULL DEFAULT '{}'::jsonb,
+    entrada            TEXT         NOT NULL DEFAULT '{}',  -- JSON em texto: mantém a ordem dos campos
     execucao_origem_id BIGINT REFERENCES execucao (id) ON DELETE SET NULL,
     criada_em          TIMESTAMPTZ  NOT NULL,
     iniciada_em        TIMESTAMPTZ,
@@ -53,10 +53,10 @@ CREATE TABLE item_execucao (
     execucao_id  BIGINT      NOT NULL REFERENCES execucao (id) ON DELETE CASCADE,
     no_id        VARCHAR(40) NOT NULL,
     indice       INT         NOT NULL,
-    dados        JSONB       NOT NULL,
+    dados        TEXT        NOT NULL,  -- JSON em texto: mantém a ordem das colunas da planilha
     status       VARCHAR(20) NOT NULL,
     erro         TEXT,
-    resultado    JSONB,
+    resultado    TEXT,
     UNIQUE (execucao_id, no_id, indice)
 );
 
@@ -73,7 +73,7 @@ CREATE TABLE passo (
     iniciado_em  TIMESTAMPTZ  NOT NULL,
     duracao_ms   BIGINT       NOT NULL DEFAULT 0,
     detalhe      TEXT,
-    saida        JSONB,
+    saida        TEXT,
     tem_print    BOOLEAN      NOT NULL DEFAULT FALSE
 );
 CREATE INDEX ix_passo_execucao ON passo (execucao_id, ordem);

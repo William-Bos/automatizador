@@ -4,10 +4,10 @@ import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
+import br.dev.automatizador.config.JsonTexto;
 import br.dev.automatizador.robo.Robo;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -35,8 +35,8 @@ public class Execucao {
     @Enumerated(EnumType.STRING)
     private OrigemExecucao origem;
 
-    @JdbcTypeCode(SqlTypes.JSON)
-    private Map<String, Object> entrada = new HashMap<>();
+    @Convert(converter = JsonTexto.class)
+    private Object entrada = new HashMap<>();
 
     private Long execucaoOrigemId;
     private Instant criadaEm;
@@ -62,7 +62,10 @@ public class Execucao {
     public StatusExecucao getStatus() { return status; }
     public void setStatus(StatusExecucao status) { this.status = status; }
     public OrigemExecucao getOrigem() { return origem; }
-    public Map<String, Object> getEntrada() { return entrada; }
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> getEntrada() {
+        return entrada instanceof Map<?, ?> m ? (Map<String, Object>) m : new HashMap<>();
+    }
     public Long getExecucaoOrigemId() { return execucaoOrigemId; }
     public void setExecucaoOrigemId(Long execucaoOrigemId) { this.execucaoOrigemId = execucaoOrigemId; }
     public Instant getCriadaEm() { return criadaEm; }

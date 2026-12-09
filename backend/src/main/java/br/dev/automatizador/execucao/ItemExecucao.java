@@ -2,10 +2,10 @@ package br.dev.automatizador.execucao;
 
 import java.util.Map;
 
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
+import br.dev.automatizador.config.JsonTexto;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -32,14 +32,14 @@ public class ItemExecucao {
 
     private int indice;
 
-    @JdbcTypeCode(SqlTypes.JSON)
-    private java.util.Map<String, Object> dados;
+    @Convert(converter = JsonTexto.class)
+    private Object dados;
 
     private String status = PENDENTE;
     private String erro;
 
-    @JdbcTypeCode(SqlTypes.JSON)
-    private Map<String, Object> resultado;
+    @Convert(converter = JsonTexto.class)
+    private Object resultado;
 
     protected ItemExecucao() {
     }
@@ -48,29 +48,20 @@ public class ItemExecucao {
         this.execucaoId = execucaoId;
         this.noId = noId;
         this.indice = indice;
-        this.dados = embrulhar(dados);
+        this.dados = dados;
     }
 
     public Long getId() { return id; }
     public Long getExecucaoId() { return execucaoId; }
     public String getNoId() { return noId; }
     public int getIndice() { return indice; }
-    public Object getDados() { return dados == null ? null : dados.get("v"); }
-    public void setDados(Object dados) { this.dados = embrulhar(dados); }
+    public Object getDados() { return dados; }
+    public void setDados(Object dados) { this.dados = dados; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
     public String getErro() { return erro; }
     public void setErro(String erro) { this.erro = erro; }
-    public Map<String, Object> getResultado() { return resultado; }
+    public Object getResultado() { return resultado; }
     public void setResultado(Map<String, Object> resultado) { this.resultado = resultado; }
 
-    /** O Hibernate grava JSON a partir de mapas: o valor (lista, texto, objeto) vai dentro de "v". */
-    private static java.util.Map<String, Object> embrulhar(Object valor) {
-        if (valor == null) {
-            return null;
-        }
-        var mapa = new java.util.HashMap<String, Object>();
-        mapa.put("v", valor);
-        return mapa;
-    }
 }

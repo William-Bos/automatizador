@@ -2,10 +2,10 @@ package br.dev.automatizador.execucao;
 
 import java.time.Instant;
 
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
+import br.dev.automatizador.config.JsonTexto;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -37,8 +37,8 @@ public class Passo {
     private long duracaoMs;
     private String detalhe;
 
-    @JdbcTypeCode(SqlTypes.JSON)
-    private java.util.Map<String, Object> saida;
+    @Convert(converter = JsonTexto.class)
+    private Object saida;
 
     private boolean temPrint;
 
@@ -71,18 +71,9 @@ public class Passo {
     public void setDuracaoMs(long duracaoMs) { this.duracaoMs = duracaoMs; }
     public String getDetalhe() { return detalhe; }
     public void setDetalhe(String detalhe) { this.detalhe = detalhe; }
-    public Object getSaida() { return saida == null ? null : saida.get("v"); }
-    public void setSaida(Object saida) { this.saida = embrulhar(saida); }
+    public Object getSaida() { return saida; }
+    public void setSaida(Object saida) { this.saida = saida; }
     public boolean isTemPrint() { return temPrint; }
     public void setTemPrint(boolean temPrint) { this.temPrint = temPrint; }
 
-    /** O Hibernate grava JSON a partir de mapas: o valor (lista, texto, objeto) vai dentro de "v". */
-    private static java.util.Map<String, Object> embrulhar(Object valor) {
-        if (valor == null) {
-            return null;
-        }
-        var mapa = new java.util.HashMap<String, Object>();
-        mapa.put("v", valor);
-        return mapa;
-    }
 }
