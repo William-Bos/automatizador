@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>SIG Prisma - Clientes</title><link rel="stylesheet" href="/sistemas/css/gestao.css"></head>
+<body>
+<div class="janela">
+  <div th:replace="~{gestao/cabecalho :: topo('Consulta de clientes')}"></div>
+  <div class="conteudo">
+    <form method="get" action="/sistemas/gestao/clientes" style="margin-bottom:10px">
+      <label for="busca">Localizar:</label> <input type="text" id="busca" name="busca" th:value="${busca}"> <button type="submit">Pesquisar</button>
+    </form>
+    <table class="lista" id="clientes">
+      <thead><tr><th>Código</th><th>Nome / Razão social</th><th>CPF/CNPJ</th><th>E-mail</th><th>Telefone</th><th>Cidade</th><th>UF</th></tr></thead>
+      <tbody>
+        <tr th:each="c : ${clientes}">
+          <td th:text="${c.codigo}"></td><td th:text="${c.nome}"></td><td th:text="${c.documento}"></td><td th:text="${c.email}"></td>
+          <td th:text="${c.telefone}"></td><td th:text="${c.cidade}"></td><td th:text="${c.uf}"></td>
+        </tr>
+        <tr th:if="${clientes.isEmpty()}"><td colspan="7">Nenhum registro encontrado.</td></tr>
+      </tbody>
+    </table>
+    <p th:text="|${clientes.size()} registro(s)|"></p>
+  </div>
+  <div th:replace="~{gestao/cabecalho :: rodape}"></div>
+</div>
+</body>
+</html>

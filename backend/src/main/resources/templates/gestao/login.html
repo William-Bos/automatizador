@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>SIG Prisma - Acesso</title><link rel="stylesheet" href="/sistemas/css/gestao.css"></head>
+<body>
+<div class="janela" style="width:420px;margin-top:90px">
+  <div class="titulo"><span>SIG Prisma - Acesso ao sistema</span><span class="versao">v3.2.7</span></div>
+  <div class="conteudo" style="min-height:0">
+    <div class="alerta-erro" th:if="${erro}" th:text="${erro}"></div>
+    <form method="post" action="/sistemas/gestao/login">
+      <fieldset><legend>Identificação</legend>
+        <table class="form">
+          <tr><td class="rot"><label for="usuario">Usuário:</label></td><td><input type="text" id="usuario" name="usuario" style="width:170px"></td></tr>
+          <tr><td class="rot"><label for="senha">Senha:</label></td><td><input type="password" id="senha" name="senha" style="width:170px"></td></tr>
+        </table>
+      </fieldset>
+      <div style="text-align:right"><button type="submit">Entrar</button></div>
+    </form>
+  </div>
+  <div class="status"><span>Prisma Sistemas Ltda.</span><span>Servidor: SRV-ERP01</span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>SIG Prisma - Início</title><link rel="stylesheet" href="/sistemas/css/gestao.css"></head>
+<body>
+<div class="janela">
+  <div th:replace="~{gestao/cabecalho :: topo('Início')}"></div>
+  <div class="conteudo">
+    <fieldset><legend>Bem-vindo</legend>
+      Empresa: <b>01 - Mercado Aurora</b> &nbsp; | &nbsp; Clientes cadastrados: <b th:text="${totalClientes}">0</b>
+    </fieldset>
+    <div class="icones">
+      <a href="/sistemas/gestao/clientes"><div>📇</div>Clientes</a>
+      <a href="/sistemas/gestao/clientes/novo"><div>➕</div>Novo cliente</a>
+      <a href="#"><div>🧾</div>Faturamento</a>
+      <a href="#"><div>📦</div>Estoque</a>
+    </div>
+  </div>
+  <div th:replace="~{gestao/cabecalho :: rodape}"></div>
+</div>
+</body>
+</html>

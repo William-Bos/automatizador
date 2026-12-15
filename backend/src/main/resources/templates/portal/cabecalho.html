@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="topo(aba)">
+  <div class="topo">
+    <div class="marca"><div class="sol"></div>Horizonte <small>Portal do Cliente</small></div>
+    <div class="usuario"><span th:text="${usuario}"></span><a href="/sistemas/horizonte/sair">Sair</a></div>
+  </div>
+  <nav class="abas">
+    <a href="/sistemas/horizonte/pedidos" th:classappend="${aba == 'pedidos'} ? 'ativa'">Pedidos</a>
+    <a href="#">Notas fiscais</a>
+    <a href="#">Financeiro</a>
+    <a href="#">Catálogo</a>
+  </nav>
+</div>
+</body>
+</html>

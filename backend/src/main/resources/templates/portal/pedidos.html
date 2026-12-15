@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Pedidos · Portal do Cliente Horizonte</title><link rel="stylesheet" href="/sistemas/css/horizonte.css"></head>
+<body>
+<div th:replace="~{portal/cabecalho :: topo('pedidos')}"></div>
+<main>
+  <h1>Pedidos</h1>
+  <p class="sub">Mercado Aurora · todos os pedidos feitos com a Horizonte</p>
+  <div class="aviso info" th:if="${novos > 0}">
+    Você tem <strong th:text="${novos}">0</strong> pedido(s) novo(s) aguardando confirmação de recebimento.
+  </div>
+  <div class="cartao">
+    <form class="filtros" method="get" action="/sistemas/horizonte/pedidos">
+      <div>
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="">Todos</option>
+          <option th:each="o : ${opcoes}" th:value="${o}" th:text="${o}" th:selected="${o == status}"></option>
+        </select>
+      </div>
+      <button type="submit">Filtrar</button>
+      <a class="botao secundario" th:href="@{/sistemas/horizonte/pedidos/exportar(status=${status})}">Exportar CSV</a>
+    </form>
+    <table id="pedidos">
+      <thead><tr><th>Pedido</th><th>Emissão</th><th>Loja</th><th>Itens</th><th>Valor</th><th>Status</th><th>Previsão</th></tr></thead>
+      <tbody>
+        <tr th:each="p : ${pedidos}">
+          <td><a th:href="@{/sistemas/horizonte/pedidos/{n}(n=${p.numero})}" th:text="${p.numero}"></a></td>
+          <td th:text="${p.emitido}"></td>
+          <td th:text="${p.loja}"></td>
+          <td th:text="${p.itens}"></td>
+          <td th:text="${p.valor}"></td>
+          <td><span class="selo" th:classappend="'s-' + ${#strings.substringBefore(p.status + ' ', ' ')}" th:text="${p.status}"></span></td>
+          <td th:text="${p.previsao}"></td>
+        </tr>
+        <tr th:if="${pedidos.isEmpty()}"><td colspan="7">Nenhum pedido encontrado.</td></tr>
+      </tbody>
+    </table>
+    <div class="paginacao">
+      <span th:text="|Página ${pagina} de ${paginas} · ${total} pedidos|"></span>
+      <div class="acoes">
+        <a class="botao secundario" th:if="${pagina > 1}" th:href="@{/sistemas/horizonte/pedidos(status=${status},pagina=${pagina - 1})}">‹ Anterior</a>
+        <a class="botao secundario" th:if="${pagina < paginas}" th:href="@{/sistemas/horizonte/pedidos(status=${status},pagina=${pagina + 1})}">Próxima ›</a>
+        <span class="desabilitado" aria-disabled="true" th:if="${pagina >= paginas}">Próxima ›</span>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

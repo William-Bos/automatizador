@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title th:text="|Pedido ${pedido.numero} · Portal do Cliente Horizonte|"></title><link rel="stylesheet" href="/sistemas/css/horizonte.css"></head>
+<body>
+<div th:replace="~{portal/cabecalho :: topo('pedidos')}"></div>
+<main>
+  <p><a href="/sistemas/horizonte/pedidos">‹ Voltar aos pedidos</a></p>
+  <div class="aviso sucesso" id="aviso-sucesso" th:if="${sucesso}" th:text="${sucesso}"></div>
+  <div class="aviso erro" id="aviso-erro" th:if="${erro}" th:text="${erro}"></div>
+  <div class="cartao">
+    <h1 th:text="|Pedido ${pedido.numero}|"></h1>
+    <p class="sub" th:text="${pedido.loja}"></p>
+    <div class="grade">
+      <div><span>Status</span><strong id="status" th:text="${pedido.status}"></strong></div>
+      <div><span>Emissão</span><strong id="emissao" th:text="${pedido.emitido}"></strong></div>
+      <div><span>Previsão de entrega</span><strong id="previsao" th:text="${pedido.previsao}"></strong></div>
+      <div><span>Itens</span><strong th:text="${pedido.itens}"></strong></div>
+      <div><span>Valor</span><strong id="valor" th:text="${pedido.valor}"></strong></div>
+      <div><span>Rastreio</span><strong id="rastreio" th:text="${pedido.rastreio.isEmpty() ? '—' : pedido.rastreio}"></strong></div>
+    </div>
+    <form th:if="${pedido.status == 'Novo'}" method="post" th:action="@{/sistemas/horizonte/pedidos/{n}/confirmar(n=${pedido.numero})}">
+      <button type="submit" class="laranja">Confirmar recebimento</button>
+    </form>
+  </div>
+</main>
+</body>
+</html>

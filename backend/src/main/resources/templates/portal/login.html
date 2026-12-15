@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Entrar · Portal do Cliente Horizonte</title><link rel="stylesheet" href="/sistemas/css/horizonte.css"></head>
+<body>
+<div class="topo"><div class="marca"><div class="sol"></div>Horizonte <small>Distribuidora de Alimentos</small></div></div>
+<div class="login">
+  <div class="cartao">
+    <h1>Portal do Cliente</h1>
+    <p class="sub">Acompanhe seus pedidos, notas e entregas.</p>
+    <div class="aviso erro" th:if="${erro}" th:text="${erro}"></div>
+    <form method="post" action="/sistemas/horizonte/login">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" th:value="${email}" autocomplete="username">
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password">
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+  <p class="rodape">Horizonte Distribuidora de Alimentos · Atendimento ao cliente 0800 000 1234</p>
+</div>
+</body>
+</html>
